@@ -1,0 +1,14 @@
+# Dependencias e instalaciones locales
+node_modules/
+venv/
+.venv/
+
+# Archivos generados
+dist/
+__pycache__/
+*.pyc
+
+# Sistema y editores
+.DS_Store
+.vscode/
+.idea/
