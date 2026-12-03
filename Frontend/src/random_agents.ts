@@ -31,7 +31,7 @@ import vsCityGLSL from '../assets/shaders/vs_city.glsl?raw';
 import fsCityGLSL from '../assets/shaders/fs_city.glsl?raw';
 
 // The map, the same file the Mesa server uses
-import mapText from '../assets/maps/2025_base.txt?raw';
+import mapText from '../assets/maps/2026_base.txt?raw';
 import mapDictionary from '../assets/maps/mapDictionary.json';
 
 // The 3D models (.obj with their .mtl)

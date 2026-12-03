@@ -30,7 +30,7 @@ class CityModel(Model):
         spawn_every: New bikes are added every this many steps
     """
 
-    def __init__(self, map_file="2025_base.txt", seed=42, spawn_every=SPAWN_EVERY):
+    def __init__(self, map_file="2026_base.txt", seed=42, spawn_every=SPAWN_EVERY):
 
         super().__init__(seed=seed)
 

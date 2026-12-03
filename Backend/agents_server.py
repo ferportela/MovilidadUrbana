@@ -2,23 +2,57 @@
 # Python flask server to interact with webGL.
 # Octavio Navarro. 2024
 
+import json
 import os
 
+import requests
 from flask import Flask, request, jsonify
 from flask_cors import CORS, cross_origin
 from traffic_base.model import CityModel
 from traffic_base.agent import Bike, Obstacle
 
 # Parameters of the model:
-map_file = "2025_base.txt"
+map_file = "2026_base.txt"
 seed = 42
 spawn_every = 10
 cityModel = None
 currentStep = 0
 
+# Contest API. The results are sent every POST_EVERY steps, and when the model stops
+url = "http://localhost:5000/api/"
+endpoint = "validate_attempt"
+year = 2026
+classroom = 322
+team_name = "Ciudad Ciclista"
+POST_EVERY = 10
+
 # This application will be used to interact with WebGL
 app = Flask("Traffic example")
 cors = CORS(app, origins=['http://localhost'])
+
+# Sends the current results of the simulation to the contest API
+def postAttempt():
+    data = {
+        "year": year,
+        "classroom": classroom,
+        "name": team_name,
+        "current_cars": cityModel.num_bikes(),
+        "total_arrived": cityModel.arrived,
+        "total_spawned": cityModel.spawned
+    }
+    print(f"Step {currentStep}: {data['current_cars']} on the map, {data['total_arrived']} arrived, {data['total_spawned']} spawned")
+    headers = {
+        "Content-Type": "application/json"
+    }
+
+    # If the contest server fails, the simulation continues
+    try:
+        response = requests.post(url+endpoint, data=json.dumps(data), headers=headers, timeout=1)
+        print("Request " + ("successful" if response.status_code == 200 else "failed"), "Status code:", response.status_code)
+        print("Response:", response.text)
+    except requests.RequestException as e:
+        print("Contest API error:", e)
+
 
 # This route will be used to send the parameters of the simulation to the server.
 # The servers expects a POST request with the parameters in a.json.
@@ -148,6 +182,8 @@ def updateModel():
             if cityModel.running:
                 cityModel.step()
                 currentStep += 1
+                if currentStep % POST_EVERY == 0 or not cityModel.running:
+                    postAttempt()
             return jsonify({'message': f'Model updated to step {currentStep}.', 'currentStep':currentStep,
                             'running': cityModel.running})
         except Exception as e:

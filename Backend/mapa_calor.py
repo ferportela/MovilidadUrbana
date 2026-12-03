@@ -16,7 +16,7 @@ import numpy as np
 from traffic_base.model import CityModel
 from traffic_base.agent import Bike
 
-MAP_FILE = "2025_base.txt"
+MAP_FILE = "2026_base.txt"
 STEPS = 1000
 SEED = 42
 
