@@ -48,3 +48,7 @@ Abre http://localhost:5173.
    ```
 
 3. Abre http://localhost:5173 con el backend corriendo.
+
+## Video
+
+[Video de la simulación](https://drive.google.com/file/d/1z2LeaoE_-x-RPgQY-VQCabXmtrigj3MT/view?usp=sharing)
