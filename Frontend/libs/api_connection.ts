@@ -21,7 +21,7 @@ const agent_server_uri = "http://localhost:8585/";
 // Define the data object to send to the server.
 // ?spawnEvery=N in the URL changes every how many steps bikes are added
 // (e.g. 1 fills the city until the simulation stops)
-const initData = {
+export const initData = {
     spawnEvery: Number(new URLSearchParams(location.search).get('spawnEvery')) || 10,
 };
 

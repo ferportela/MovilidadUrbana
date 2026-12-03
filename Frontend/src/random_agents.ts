@@ -23,7 +23,7 @@ import { Camera3D } from '../libs/camera3d';
 import { ObjLoader } from '../libs/obj_loader';
 import { CityMap, buildCity, headingX, type Placement, type Cell } from './city';
 // Functions for the communication with the API
-import { initAgentsModel, update, getAgents, getTrafficLights,
+import { initData, initAgentsModel, update, getAgents, getTrafficLights,
          type AgentPos, type LightState } from '../libs/api_connection';
 
 // Define the shader code, using GLSL 3.00
@@ -385,6 +385,9 @@ class APIConnectionScene extends Scene {
         simFolder.add( this.settings, 'mode').disable().listen()
         simFolder.add( this.settings, 'step').disable().listen()
         simFolder.add( this.settings, 'bikes').disable().listen()
+        // Reloads the page, so the simulation starts again with the new value
+        simFolder.add( initData, 'spawnEvery', 1, 20, 1)
+            .onFinishChange((n: number) => { location.search = `spawnEvery=${n}`; })
 
         const animFolder = gui.addFolder('Animation:')
         animFolder.add( this.settings, 'updateDelay', 100, 2000)
