@@ -20,9 +20,9 @@ currentStep = 0
 
 # Contest API. The results are sent every POST_EVERY steps, and when the model stops
 # CONTEST_URL and CONTEST_ENDPOINT change where they are sent (docker-compose.yml sets them)
-# The endpoint "attempt" saves the results, "validate_attempt" only checks them
+# The server only validates the results, post_example.py is the one that saves an attempt
 url = os.environ.get("CONTEST_URL", "http://10.49.12.56:5000/api/")
-endpoint = os.environ.get("CONTEST_ENDPOINT", "attempt")
+endpoint = os.environ.get("CONTEST_ENDPOINT", "validate_attempt")
 year = 2026
 classroom = 322
 team_name = "Ciudad Ciclista"

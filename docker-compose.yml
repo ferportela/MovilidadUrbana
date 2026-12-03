@@ -10,7 +10,7 @@ services:
       FLASK_PORT: "8585"
       FLASK_DEBUG: "false"
       CONTEST_URL: "${CONTEST_URL:-http://10.49.12.56:5000/api/}"
-      CONTEST_ENDPOINT: "${CONTEST_ENDPOINT:-attempt}"
+      CONTEST_ENDPOINT: "${CONTEST_ENDPOINT:-validate_attempt}"
 
   frontend:
     build:
